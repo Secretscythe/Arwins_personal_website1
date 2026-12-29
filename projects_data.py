@@ -30,10 +30,11 @@ PROFILE = {
         "for my own business, and code in Python, Java, and JavaScript — with a passion for game design."
     ),
     "bio": (
-        "Hi, I'm Arwin! I design and build physical projects using Arduino and my 3D printer, "
-        "and I'm launching my own keycap business where I design custom keycaps and sell them to friends. "
-        "On the software side, I code in Python, Java, and a little JavaScript, and I'm also into game design. "
-        "[PLACEHOLDER: Add 1–2 sentences about your school, location, or what kind of opportunities you're looking for.]"
+        "Hi, I'm Arwin! I am currently enrolled at Mountain Ridge High School, where I serve as an officer "
+        "for AI Lab — a club where we use AI in different scenarios to create something new. "
+        "I also design and build physical projects using Arduino and my 3D printer, and I'm launching my own "
+        "keycap business where I design custom keycaps and sell them to friends. On the software side, "
+        "I code in Python, Java, and a little JavaScript, and I'm also into game design."
     ),
     "skills": {
         "Hardware & Making": ["Arduino", "3D Printing", "Custom Keycap Design", "CAD / Prototyping"],

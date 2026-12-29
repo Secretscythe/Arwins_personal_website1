@@ -152,13 +152,13 @@ def render_project_detail(project: dict) -> None:
             f"""
             <div class="card-detail">
                 <h3 style="margin-top:0;">About This Project</h3>
-                <p style="line-height:1.65; color:#DBEAFE; margin-bottom:0;">
+                <p style="line-height:1.65; color:#1E293B; margin-bottom:0;">
                     {html.escape(project["full_description"])}
                 </p>
             </div>
             <div class="card-learned">
                 <h3 style="margin-top:0;">What I Learned</h3>
-                <p style="line-height:1.65; color:#DBEAFE; margin-bottom:0;">
+                <p style="line-height:1.65; color:#1E293B; margin-bottom:0;">
                     {html.escape(project["what_i_learned"])}
                 </p>
             </div>
@@ -177,8 +177,8 @@ def render_project_detail(project: dict) -> None:
                 render_html(
                     f"""
                     <div class="card-gallery">
-                        <strong style="color:#F7F9FC; font-size:1.05rem;">{html.escape(item["name"])}</strong>
-                        <p style="margin:0.35rem 0 0 0; color:#DBEAFE; font-size:0.92rem;">
+                        <strong style="color:#0F172A; font-size:1.05rem;">{html.escape(item["name"])}</strong>
+                        <p style="margin:0.35rem 0 0 0; color:#1E293B; font-size:0.92rem;">
                             {html.escape(item["notes"])}
                         </p>
                     </div>
@@ -223,14 +223,14 @@ def render_single_page() -> None:
         chips = "".join(f'<span class="{chip_class}">{html.escape(s)}</span>' for s in items)
         skills_html += (
             f'<div style="margin-top:0.65rem;">'
-            f'<strong style="color:#FDBA74; display:block; margin-bottom:0.25rem;">{html.escape(group_name)}</strong>'
+            f'<strong style="color:#1E3A8A; display:block; margin-bottom:0.25rem;">{html.escape(group_name)}</strong>'
             f'{chips}</div>'
         )
 
     render_html(
         f"""
         <div class="card-about">
-            <p style="font-size:1.05rem; line-height:1.65; margin:0 0 0.75rem 0; color:#F7F9FC;">
+            <p style="font-size:1.05rem; line-height:1.65; margin:0 0 0.75rem 0; color:#0F172A;">
                 {html.escape(PROFILE["bio"])}
             </p>
             {skills_html}
@@ -239,7 +239,7 @@ def render_single_page() -> None:
     )
 
     render_html(
-        '<p style="font-weight:700; color:#FDBA74; margin:0.5rem 0 0.25rem 0;">'
+        '<p style="font-weight:700; color:#1E3A8A; margin:0.5rem 0 0.25rem 0;">'
         'Hover over any panel to preview — click to open the full project:</p>'
     )
 
@@ -293,23 +293,23 @@ def render_single_page() -> None:
             f"""
             <div class="card-contact">
                 <h3 style="margin-top:0;">Contact Info</h3>
-                <p style="color:#DBEAFE; line-height:1.6; margin-bottom:1rem;">
+                <p style="color:#1E293B; line-height:1.6; margin-bottom:1rem;">
                     Recruiter, client, or interested in custom keycaps? Reach out directly or fill out the quick survey.
                 </p>
-                <p style="margin:0 0 0.65rem 0; color:#DBEAFE;">
-                    <strong style="color:#FDBA74;">Email:</strong><br>{html.escape(social["email_display"])}
+                <p style="margin:0 0 0.65rem 0; color:#1E293B;">
+                    <strong style="color:#1E3A8A;">Email:</strong><br>{html.escape(social["email_display"])}
                 </p>
-                <p style="margin:0 0 0.65rem 0; color:#DBEAFE;">
-                    <strong style="color:#FDBA74;">Phone:</strong><br>{html.escape(social["phone_display"])}
+                <p style="margin:0 0 0.65rem 0; color:#1E293B;">
+                    <strong style="color:#1E3A8A;">Phone:</strong><br>{html.escape(social["phone_display"])}
                 </p>
-                <p style="margin:0 0 0.65rem 0; color:#DBEAFE;">
-                    <strong style="color:#FDBA74;">GitHub:</strong><br>
-                    <a href="{html.escape(social["github"])}" target="_blank" style="color:#F7F9FC; text-decoration:underline;">
+                <p style="margin:0 0 0.65rem 0; color:#1E293B;">
+                    <strong style="color:#1E3A8A;">GitHub:</strong><br>
+                    <a href="{html.escape(social["github"])}" target="_blank" style="color:#0F172A; text-decoration:underline; font-weight:600;">
                         {html.escape(social["github"])}
                     </a>
                 </p>
-                <p style="margin:0; color:#DBEAFE;">
-                    <strong style="color:#FDBA74;">LinkedIn:</strong><br>{html.escape(social["linkedin"])}
+                <p style="margin:0; color:#1E293B;">
+                    <strong style="color:#1E3A8A;">LinkedIn:</strong><br>{html.escape(social["linkedin"])}
                 </p>
             </div>
             """

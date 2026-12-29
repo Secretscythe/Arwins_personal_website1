@@ -2,8 +2,8 @@
 pixelfx_canvas.py — Procedural Pixel-Art Visuals (Inspired by patch-gg/pixelfx)
 ===============================================================================
 A zero-dependency HTML5 procedural pixel-art canvas rendered at crisp low-res
-pixel scale with Arwin's bold 60-30-10 colors (#1E3A8A deep blue, #F97316 orange,
-#F7F9FC off-white). Move your mouse or click to spawn pixel sparks!
+pixel scale with Arwin's light-blue & light-orange colors (#93C5FD / #BFDBFE /
+#FB923C / #FDBA74). Move your mouse or click to spawn pixel sparks!
 Respects prefers-reduced-motion for accessibility.
 """
 
@@ -23,10 +23,10 @@ PIXELFX_HERO_HTML = """
     position: relative;
     width: 100%;
     height: 150px;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 3px solid #1E3A8A;
-    background-color: #172554;
+    border: none;
+    background-color: #93C5FD;
     cursor: crosshair;
   }
   canvas {
@@ -40,8 +40,9 @@ PIXELFX_HERO_HTML = """
     position: absolute;
     bottom: 10px;
     right: 12px;
-    background: #F97316;
+    background: #FB923C;
     color: #0F172A;
+    border: 1.5px solid #0F172A;
     font-size: 11px;
     font-weight: 700;
     padding: 4px 9px;
@@ -62,7 +63,6 @@ PIXELFX_HERO_HTML = """
     const ctx = canvas.getContext('2d');
     const wrap = document.getElementById('wrap');
 
-    // Low-res pixel grid for crisp retro game-design aesthetic (PixelFX style)
     const PIXEL_SCALE = 5;
     let W = 0, H = 0;
 
@@ -77,10 +77,10 @@ PIXELFX_HERO_HTML = """
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Bold palette — no washed-out colors
-    const BG_COLOR = '#172554';
-    const GRID_BLUE = '#1E3A8A';
-    const SPARK_COLORS = ['#F97316', '#FB923C', '#F7F9FC', '#3B82F6'];
+    // Crisp light-blue & light-orange palette
+    const BG_COLOR = '#93C5FD';
+    const GRID_BLUE = '#BFDBFE';
+    const SPARK_COLORS = ['#FB923C', '#FDBA74', '#F97316', '#FFFFFF', '#1D4ED8'];
 
     const particles = [];
 
@@ -94,14 +94,12 @@ PIXELFX_HERO_HTML = """
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 0.35,
           life: 18 + Math.floor(Math.random() * 24),
-          maxLife: 42,
           size: Math.random() > 0.7 ? 2 : 1,
           color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]
         });
       }
     }
 
-    // Seed ambient embers across the pixel canvas
     function spawnAmbient() {
       particles.push({
         x: Math.random() * W,
@@ -109,9 +107,8 @@ PIXELFX_HERO_HTML = """
         vx: (Math.random() - 0.5) * 0.25,
         vy: -(0.18 + Math.random() * 0.38),
         life: 32 + Math.floor(Math.random() * 35),
-        maxLife: 67,
         size: Math.random() > 0.8 ? 2 : 1,
-        color: Math.random() > 0.25 ? '#F97316' : '#F7F9FC'
+        color: Math.random() > 0.3 ? '#FB923C' : '#FFFFFF'
       });
     }
 
@@ -137,11 +134,9 @@ PIXELFX_HERO_HTML = """
     let frame = 0;
     function tick() {
       frame++;
-      // Solid deep-blue background
       ctx.fillStyle = BG_COLOR;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle crisp pixel checkerboard accent band at the bottom
       ctx.fillStyle = GRID_BLUE;
       for (let x = 0; x < W; x += 4) {
         for (let y = 0; y < H; y += 4) {
@@ -174,7 +169,6 @@ PIXELFX_HERO_HTML = """
       }
     }
 
-    // Initial crisp burst
     spawnBurst(W * 0.25, H * 0.5, 14);
     spawnBurst(W * 0.75, H * 0.5, 14);
     tick();

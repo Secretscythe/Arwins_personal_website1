@@ -1,9 +1,9 @@
 """
-styles.py — Bold Deep-Blue Layered Theme for Arwin's Streamlit Portfolio
-=========================================================================
-Full-page deep blue with subtle, static shade shifts across sections
-(no color animations) + bold orange (#F97316) accents with dark text (#0F172A)
-and crisp off-white (#F7F9FC) typography.
+styles.py — Bold Light-Blue & Light-Orange Layered Theme for Arwin's Portfolio
+===============================================================================
+Full-page light blue with subtle, static shade shifts across sections
+(no color animations) + vibrant light orange (#FB923C / #FDBA74) accents
+and crisp dark navy (#0F172A) text for high readability.
 """
 
 CUSTOM_CSS = """
@@ -11,33 +11,33 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    /* Layered Deep-Blue Palette (subtle static shifts per section) */
-    --blue-page: #0F1F4B;       /* Base full-page background */
-    --blue-nav: #172B66;        /* Top navigation bar */
-    --blue-hero: #1E3A8A;       /* Hero banner (signature deep blue) */
-    --blue-pillars: #152A63;    /* "What I Build" cards */
-    --blue-resume: #1B347A;     /* Resume summary section */
-    --blue-about: #162D6C;      /* About & Skills banner */
-    --blue-contact: #183275;    /* Contact section */
-    --blue-footer: #0A1536;     /* Deepest navy anchor footer */
-    --blue-border: #2E4FA8;     /* Crisp structural border */
+    /* Layered Light-Blue Palette (subtle static shifts per section) */
+    --blue-page: #DBEAFE;       /* Base full-page background */
+    --blue-nav: #BFDBFE;        /* Top navigation bar */
+    --blue-hero: #93C5FD;       /* Hero banner (bold sky blue) */
+    --blue-about: #C7E0FF;      /* About & Skills banner */
+    --blue-contact: #C7E0FF;    /* Contact Info card */
+    --blue-form: #BFDBFE;       /* Contact Survey form */
+    --blue-footer: #93C5FD;     /* Bottom footer anchor */
+    --blue-border: #3B82F6;     /* Crisp structural border */
 
-    /* High-Contrast Accent & Text */
-    --orange: #F97316;
-    --orange-hover: #EA580C;
-    --text-light: #F7F9FC;
-    --text-soft: #DBEAFE;
-    --ink: #0F172A;
+    /* Light-Orange Accents & High-Contrast Dark Text */
+    --orange-light: #FB923C;    /* Primary light orange */
+    --orange-soft: #FDBA74;     /* Soft peach-orange highlight */
+    --orange-hover: #F97316;    /* Slightly stronger orange on hover */
+    --ink: #0F172A;             /* Primary dark navy text */
+    --ink-soft: #1E293B;        /* Secondary dark text */
+    --blue-deep-text: #1E3A8A;  /* Strong blue text accent */
 }
 
-/* Global full-page deep blue & Streamlit chrome cleanup */
+/* Global full-page light blue & smooth anchor scroll */
 html {
     scroll-behavior: smooth;
 }
 
 html, body, [data-testid="stAppViewContainer"], .stApp {
     background-color: var(--blue-page) !important;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
@@ -55,7 +55,7 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
 }
 
 h1, h2, h3, h4, p, label {
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
 }
 
 h1, h2, h3, h4 {
@@ -75,7 +75,7 @@ h1, h2, h3, h4 {
     border-radius: 14px;
     border: 2px solid var(--blue-border);
     margin-bottom: 1.75rem;
-    box-shadow: 0 8px 24px rgba(5, 10, 30, 0.35);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.12);
     flex-wrap: wrap;
     gap: 0.75rem;
 }
@@ -84,7 +84,7 @@ h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     text-decoration: none !important;
     letter-spacing: -0.02em;
     display: inline-flex;
@@ -95,7 +95,8 @@ h1, h2, h3, h4 {
 .nav-brand-dot {
     width: 11px;
     height: 11px;
-    background-color: var(--orange);
+    background-color: var(--orange-light);
+    border: 1.5px solid var(--ink);
     display: inline-block;
     border-radius: 2px;
 }
@@ -113,41 +114,42 @@ h1, h2, h3, h4 {
     padding: 0.55rem 1.1rem;
     border-radius: 8px;
     text-decoration: none !important;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     background-color: transparent;
     border: 2px solid transparent;
-    transition: transform 0.16s ease, border-color 0.16s ease;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .nav-link:hover {
-    border-color: var(--orange);
+    border-color: var(--orange-light);
+    background-color: var(--orange-soft);
     transform: translateY(-1px);
 }
 
 .nav-link.active {
-    background-color: var(--orange) !important;
+    background-color: var(--orange-light) !important;
     color: var(--ink) !important;
-    border-color: var(--orange) !important;
+    border-color: var(--ink) !important;
 }
 
 /* =========================================================
-   HERO SECTION (Shade: --blue-hero)
+   HERO SECTION (Open & Boxless on Home Page)
    ========================================================= */
 .hero-box {
-    background-color: var(--blue-hero);
-    color: var(--text-light);
-    border-radius: 18px;
-    padding: 2.75rem 2.5rem;
-    margin-bottom: 1.75rem;
-    border: 2px solid #3B5FCC;
-    border-bottom: 6px solid var(--orange);
-    box-shadow: 0 14px 34px rgba(5, 10, 30, 0.4);
+    background-color: transparent;
+    color: var(--ink);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.5rem 0 1.75rem 0;
+    margin-bottom: 1rem;
 }
 
 .hero-kicker {
     display: inline-block;
-    background-color: var(--orange);
+    background-color: var(--orange-soft);
     color: var(--ink) !important;
+    border: 2px solid var(--orange-light);
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 0.8rem;
@@ -162,7 +164,7 @@ h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif !important;
     font-size: clamp(2.4rem, 5vw, 3.8rem) !important;
     font-weight: 700 !important;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     line-height: 1.08 !important;
     margin: 0 0 0.9rem 0 !important;
 }
@@ -170,7 +172,7 @@ h1, h2, h3, h4 {
 .hero-subtitle {
     font-size: 1.15rem;
     line-height: 1.6;
-    color: var(--text-soft) !important;
+    color: var(--ink-soft) !important;
     max-width: 680px;
     margin: 0 0 1.75rem 0;
 }
@@ -181,10 +183,10 @@ h1, h2, h3, h4 {
     flex-wrap: wrap;
 }
 
-/* Bold Orange Primary CTA (Dark text for high contrast) */
+/* Bold Light-Orange Primary CTA (Dark text for crisp contrast) */
 .btn-orange {
     display: inline-block;
-    background-color: var(--orange) !important;
+    background-color: var(--orange-light) !important;
     color: var(--ink) !important;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
@@ -192,91 +194,61 @@ h1, h2, h3, h4 {
     padding: 0.85rem 1.6rem;
     border-radius: 10px;
     text-decoration: none !important;
-    border: 2px solid var(--orange);
+    border: 2px solid var(--ink);
     transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     cursor: pointer;
 }
 
 .btn-orange:hover {
     background-color: var(--orange-hover) !important;
-    border-color: var(--orange-hover) !important;
     color: var(--ink) !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.32);
 }
 
 .btn-outline-light {
     display: inline-block;
-    background-color: transparent !important;
-    color: var(--text-light) !important;
+    background-color: #EFF6FF !important;
+    color: var(--ink) !important;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 1rem;
     padding: 0.85rem 1.5rem;
     border-radius: 10px;
     text-decoration: none !important;
-    border: 2px solid var(--text-light);
-    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    border: 2px solid var(--ink);
+    transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
 .btn-outline-light:hover {
-    background-color: var(--text-light) !important;
-    color: var(--blue-hero) !important;
+    background-color: var(--orange-soft) !important;
     transform: translateY(-2px);
 }
 
 /* =========================================================
-   SECTION BANDS & CARDS (Static, subtle deep-blue shifts)
+   SECTION CARDS (Static, subtle light-blue shifts)
    ========================================================= */
-.card-pillars {
-    background-color: var(--blue-pillars);
-    border: 2px solid var(--blue-border);
-    border-top: 4px solid var(--orange);
-    border-radius: 14px;
-    padding: 1.5rem 1.65rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 8px 20px rgba(5, 10, 30, 0.25);
-}
-
-.card-resume {
-    background-color: var(--blue-resume);
-    border: 2px solid #3558BA;
-    border-radius: 14px;
-    padding: 1.6rem 1.8rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 8px 22px rgba(5, 10, 30, 0.28);
-}
-
-.card-resume-side {
-    background-color: #132559;
-    border: 2px solid var(--blue-border);
-    border-left: 6px solid var(--orange);
-    border-radius: 14px;
-    padding: 1.5rem 1.65rem;
-    margin-bottom: 1.25rem;
-}
-
 .card-about {
     background-color: var(--blue-about);
     border: 2px solid var(--blue-border);
-    border-left: 6px solid var(--orange);
+    border-left: 6px solid var(--orange-light);
     border-radius: 14px;
     padding: 1.6rem 1.8rem;
     margin-bottom: 1.4rem;
-    box-shadow: 0 8px 22px rgba(5, 10, 30, 0.28);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.1);
 }
 
 .card-contact {
     background-color: var(--blue-contact);
-    border: 2px solid #3558BA;
-    border-left: 6px solid var(--orange);
+    border: 2px solid var(--blue-border);
+    border-left: 6px solid var(--orange-light);
     border-radius: 14px;
     padding: 1.6rem 1.8rem;
     margin-bottom: 1.4rem;
 }
 
 .card-detail {
-    background-color: #162B66;
+    background-color: #BFDBFE;
     border: 2px solid var(--blue-border);
     border-radius: 14px;
     padding: 1.5rem 1.75rem;
@@ -284,16 +256,16 @@ h1, h2, h3, h4 {
 }
 
 .card-learned {
-    background-color: #1E3A8A;
-    border: 2px solid #3B5FCC;
-    border-left: 6px solid var(--orange);
+    background-color: #93C5FD;
+    border: 2px solid var(--blue-border);
+    border-left: 6px solid var(--orange-light);
     border-radius: 14px;
     padding: 1.5rem 1.75rem;
     margin-bottom: 1.25rem;
 }
 
 .card-gallery {
-    background-color: #14275E;
+    background-color: #BFDBFE;
     border: 2px solid var(--blue-border);
     border-radius: 12px;
     padding: 1rem 1.2rem;
@@ -302,7 +274,7 @@ h1, h2, h3, h4 {
 
 /* =========================================================
    THREE LARGE EXPANDING PROJECT BUTTONS / PANELS
-   (Subtle static shade variation across Panel 1, 2, 3)
+   (Subtle static light-blue shade shifts across Panel 1, 2, 3)
    ========================================================= */
 .expand-grid {
     display: flex;
@@ -318,7 +290,7 @@ h1, h2, h3, h4 {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     text-decoration: none !important;
     border-radius: 18px;
     padding: 1.75rem;
@@ -331,10 +303,10 @@ h1, h2, h3, h4 {
     cursor: pointer;
 }
 
-/* Slight static shade difference per panel */
-.expand-card-1 { background-color: #162E6E; }
-.expand-card-2 { background-color: #1E3A8A; }
-.expand-card-3 { background-color: #14285E; }
+/* Slight static light-blue shade difference per panel */
+.expand-card-1 { background-color: #BFDBFE; }
+.expand-card-2 { background-color: #93C5FD; }
+.expand-card-3 { background-color: #BAE6FD; }
 
 .expand-grid:hover .expand-card {
     flex: 0.82 1 0%;
@@ -342,9 +314,9 @@ h1, h2, h3, h4 {
 
 .expand-grid .expand-card:hover {
     flex: 1.85 1 0%;
-    border-color: var(--orange);
+    border-color: var(--orange-light);
     transform: translateY(-4px);
-    box-shadow: 0 18px 36px rgba(5, 10, 30, 0.48);
+    box-shadow: 0 16px 32px rgba(30, 58, 138, 0.22);
 }
 
 .expand-top {
@@ -360,7 +332,8 @@ h1, h2, h3, h4 {
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--ink) !important;
-    background-color: var(--orange);
+    background-color: var(--orange-light);
+    border: 1.5px solid var(--ink);
     padding: 0.25rem 0.65rem;
     border-radius: 6px;
 }
@@ -371,7 +344,7 @@ h1, h2, h3, h4 {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #FDBA74 !important;
+    color: var(--blue-deep-text) !important;
 }
 
 .expand-preview-img {
@@ -379,22 +352,22 @@ h1, h2, h3, h4 {
     height: 175px;
     object-fit: cover;
     border-radius: 12px;
-    border: 2px solid #3B5FCC;
+    border: 2px solid var(--blue-border);
     margin-bottom: 1.1rem;
-    background-color: #0D1B42;
+    background-color: #EFF6FF;
     transition: height 0.35s ease, border-color 0.25s ease;
 }
 
 .expand-card:hover .expand-preview-img {
     height: 220px;
-    border-color: var(--orange);
+    border-color: var(--orange-light);
 }
 
 .expand-title {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.45rem;
     font-weight: 700;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     line-height: 1.2;
     margin: 0 0 0.65rem 0;
 }
@@ -402,7 +375,7 @@ h1, h2, h3, h4 {
 .expand-desc {
     font-size: 0.96rem;
     line-height: 1.55;
-    color: var(--text-soft) !important;
+    color: var(--ink-soft) !important;
     margin: 0 0 1rem 0;
     max-height: 4.7em;
     overflow: hidden;
@@ -423,9 +396,9 @@ h1, h2, h3, h4 {
 .tool-pill {
     font-size: 0.78rem;
     font-weight: 700;
-    background-color: #0C1A40;
-    color: var(--text-light) !important;
-    border: 1px solid #3B5FCC;
+    background-color: #EFF6FF;
+    color: var(--ink) !important;
+    border: 1.5px solid var(--blue-border);
     padding: 0.25rem 0.6rem;
     border-radius: 6px;
 }
@@ -434,8 +407,9 @@ h1, h2, h3, h4 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--orange);
+    background-color: var(--orange-light);
     color: var(--ink) !important;
+    border: 2px solid var(--ink);
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 0.95rem;
@@ -454,9 +428,9 @@ h1, h2, h3, h4 {
    ========================================================= */
 .skill-chip {
     display: inline-block;
-    background-color: #0D1C45;
-    color: var(--text-light) !important;
-    border: 2px solid #3B5FCC;
+    background-color: #EFF6FF;
+    color: var(--ink) !important;
+    border: 2px solid var(--blue-border);
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
@@ -467,8 +441,9 @@ h1, h2, h3, h4 {
 
 .skill-chip-orange {
     display: inline-block;
-    background-color: var(--orange);
+    background-color: var(--orange-soft);
     color: var(--ink) !important;
+    border: 2px solid var(--orange-light);
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 0.85rem;
@@ -481,7 +456,7 @@ h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.85rem;
     font-weight: 700;
-    color: var(--text-light) !important;
+    color: var(--ink) !important;
     margin: 0 0 0.4rem 0;
     display: flex;
     align-items: center;
@@ -491,19 +466,19 @@ h1, h2, h3, h4 {
 .section-bar {
     width: 56px;
     height: 5px;
-    background-color: var(--orange);
+    background-color: var(--orange-light);
     border-radius: 3px;
     margin-bottom: 1.25rem;
 }
 
-/* Streamlit native buttons styled in bold orange + dark text */
+/* Streamlit native buttons styled in bold light orange + dark text */
 .stButton > button, .stFormSubmitButton > button, .stDownloadButton > button {
-    background-color: var(--orange) !important;
+    background-color: var(--orange-light) !important;
     color: var(--ink) !important;
     font-family: 'Space Grotesk', sans-serif !important;
     font-weight: 700 !important;
     font-size: 1rem !important;
-    border: 2px solid var(--orange) !important;
+    border: 2px solid var(--ink) !important;
     border-radius: 10px !important;
     padding: 0.65rem 1.4rem !important;
     transition: transform 0.16s ease, background-color 0.16s ease !important;
@@ -511,42 +486,41 @@ h1, h2, h3, h4 {
 
 .stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover {
     background-color: var(--orange-hover) !important;
-    border-color: var(--orange-hover) !important;
     color: var(--ink) !important;
     transform: translateY(-2px);
 }
 
-/* Contact Form Container & Inputs */
+/* Contact Survey Form Container & Inputs */
 [data-testid="stForm"] {
-    background-color: #14275E !important;
+    background-color: var(--blue-form) !important;
     border: 2px solid var(--blue-border) !important;
     border-radius: 16px !important;
     padding: 1.5rem !important;
 }
 
 .stTextInput input, .stTextArea textarea {
-    background-color: #0D1B42 !important;
-    color: var(--text-light) !important;
-    border: 2px solid #3B5FCC !important;
+    background-color: #F8FAFC !important;
+    color: var(--ink) !important;
+    border: 2px solid var(--blue-border) !important;
     border-radius: 10px !important;
     font-size: 1rem !important;
 }
 
 .stTextInput input::placeholder, .stTextArea textarea::placeholder {
-    color: #93C5FD !important;
+    color: #64748B !important;
 }
 
 .stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: var(--orange) !important;
-    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.4) !important;
+    border-color: var(--orange-light) !important;
+    box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.45) !important;
 }
 
 /* Footer (Shade: --blue-footer) */
 .site-footer {
     margin-top: 3rem;
     background-color: var(--blue-footer);
-    color: var(--text-soft) !important;
-    border: 2px solid #1E3A8A;
+    color: var(--ink) !important;
+    border: 2px solid var(--blue-border);
     border-radius: 14px;
     padding: 1.25rem 1.75rem;
     display: flex;
@@ -558,8 +532,8 @@ h1, h2, h3, h4 {
 }
 
 .site-footer a {
-    color: #FDBA74 !important;
-    font-weight: 600;
+    color: var(--blue-deep-text) !important;
+    font-weight: 700;
     text-decoration: none;
 }
 
