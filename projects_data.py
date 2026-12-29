@@ -40,9 +40,10 @@ PROFILE = {
         "Programming & Game Design": ["Python", "Java", "JavaScript", "Game Design"],
     },
     "social": {
-        "github": "[PLACEHOLDER: https://github.com/YOUR_USERNAME]",
-        "linkedin": "[PLACEHOLDER: https://linkedin.com/in/YOUR_PROFILE]",
         "email_display": "[PLACEHOLDER: your.email@example.com]",
+        "phone_display": "[PLACEHOLDER: (555) 000-0000 (optional)]",
+        "github": "https://github.com/Secretscythe",
+        "linkedin": "[PLACEHOLDER: https://linkedin.com/in/YOUR_PROFILE]",
     },
 }
 
@@ -147,30 +148,13 @@ KEYCAP_GALLERY = [
 
 
 # =====================================================================
-# 5. RESUME SUMMARY (On-Page Summary + PDF Download)
+# 5. SURVEY OPTIONS (Shown on the Contact Survey)
 # =====================================================================
-RESUME = {
-    "pdf_path": "assets/Arwin_Resume.pdf",
-    "education": [
-        {
-            "title": "[PLACEHOLDER: School / Program Name]",
-            "dates": "[PLACEHOLDER: Start Year – Present / Graduation Year]",
-            "details": "[PLACEHOLDER: Relevant coursework, clubs, or GPA (optional)]",
-        }
-    ],
-    "experience": [
-        {
-            "role": "Founder & Designer — Custom Keycap Business",
-            "dates": "[PLACEHOLDER: Start Date – Present]",
-            "details": (
-                "Designing and 3D-printing original custom keycaps and selling them to friends. "
-                "[PLACEHOLDER: Add number of designs made or units sold if you'd like.]"
-            ),
-        },
-        {
-            "role": "[PLACEHOLDER: Additional Experience, Club, or Volunteer Role]",
-            "dates": "[PLACEHOLDER: Dates]",
-            "details": "[PLACEHOLDER: Briefly describe what you did and what impact you had.]",
-        },
-    ],
-}
+SURVEY_TOPICS = [
+    "Recruiter / Job Opportunity",
+    "Client / Custom Project",
+    "Custom Keycap Order",
+    "Game Design / Collaboration",
+    "Other",
+]
+
