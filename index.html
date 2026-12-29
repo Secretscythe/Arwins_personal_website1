@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arwin — Portfolio</title>
+  <meta name="description" content="Arwin's personal portfolio — Arduino, 3D printing, custom keycaps, game design, and software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <!-- Minimalist Top Navigation -->
+    <header class="site-header" id="home">
+      <a class="brand" href="#home" id="brand-link">
+        <span class="avatar" id="avatar-slot" aria-hidden="true">A</span>
+        <span class="brand-name" id="brand-name">Arwin</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-item nav-home" href="#home">Home</a>
+        <a class="nav-item nav-about" href="#about">About</a>
+        <a class="nav-item nav-contact" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Main Single-Page View -->
+    <main id="main">
+      <div id="portfolio-view">
+        <!-- Editorial Intro -->
+        <section class="intro" aria-label="Introduction">
+          <h1 class="intro-statement" id="intro-statement"></h1>
+          <div class="wit-bar">
+            <button class="wit-trigger" type="button" id="wit-trigger">
+              <span class="wit-dot" aria-hidden="true"></span>
+              <span id="wit-text">Currently: hoping my 3D print doesn't turn into spaghetti.</span>
+            </button>
+          </div>
+        </section>
+
+        <hr class="hairline" />
+
+        <!-- Projects List -->
+        <section class="projects-section" id="projects" aria-label="Projects">
+          <div id="projects-list"></div>
+        </section>
+
+        <hr class="hairline" />
+
+        <!-- About Section -->
+        <section class="about-section" id="about" aria-labelledby="about-heading">
+          <div class="section-grid">
+            <div class="section-label">
+              <span class="mono-kicker">About</span>
+              <h2 class="section-title" id="about-heading">Background</h2>
+            </div>
+            <div class="section-body">
+              <p class="editorial-copy" id="about-copy"></p>
+              <dl class="skills-list" id="skills-list"></dl>
+            </div>
+          </div>
+        </section>
+
+        <hr class="hairline" />
+
+        <!-- Contact Info & Survey -->
+        <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+          <div class="section-grid">
+            <div class="section-label">
+              <span class="mono-kicker">Contact</span>
+              <h2 class="section-title" id="contact-heading">Get in touch</h2>
+              <div class="contact-details" id="contact-details"></div>
+            </div>
+
+            <div class="section-body">
+              <form class="survey-form" id="contact-form" novalidate>
+                <div class="field">
+                  <label for="full-name">Full name</label>
+                  <input id="full-name" name="full_name" type="text" required placeholder="Alex Rivera" />
+                </div>
+
+                <div class="field">
+                  <label for="contact-info">Email or phone number</label>
+                  <input
+                    id="contact-info"
+                    name="contact"
+                    type="text"
+                    required
+                    placeholder="alex@example.com or (555) 123-4567"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="topic">What are you reaching out about?</label>
+                  <select id="topic" name="topic" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="message">Short message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Tell me about the role, project, or keycap design..."
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button class="outline-btn" type="submit" id="submit-btn">Send message</button>
+                  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Full-Screen Project Detail View (opened when clicking Explore) -->
+      <section class="project-detail" id="project-detail" hidden aria-live="polite"></section>
+    </main>
+
+    <hr class="hairline" />
+
+    <footer class="site-footer">
+      <span class="mono-muted" id="footer-name">Arwin</span>
+      <div class="footer-right">
+        <button class="keycap-egg" type="button" id="keycap-egg" title="Test a keycap">
+          <span class="keycap-top">ESC</span>
+        </button>
+        <span class="mono-muted" id="keycap-egg-msg">Mountain Ridge High School · AI Lab</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="achievement-toast" id="achievement-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="projects-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

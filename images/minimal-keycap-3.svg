@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Keycap design 3 placeholder">
+  <rect width="600" height="420" fill="#EBE7EE"/>
+  <rect x="220" y="120" width="160" height="140" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="300" y="196" text-anchor="middle" fill="#3B4C9B" font-family="monospace" font-size="16">03</text>
+  <text x="300" y="320" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="12">KEYCAP PHOTO 03</text>
+</svg>
