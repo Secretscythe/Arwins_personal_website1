@@ -1,0 +1,4 @@
+Put your resume PDF in this folder and name it:
+Arwin_Resume.pdf
+
+Once assets/Arwin_Resume.pdf exists, the "Download Resume (PDF)" button on the Home page will automatically activate.
