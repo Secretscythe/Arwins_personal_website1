@@ -142,10 +142,14 @@ main,
 .nav-contact { color: var(--nav-contact); }
 
 /* ==========================================================================
-   ASYMMETRIC EDITORIAL INTRO
+   ASYMMETRIC EDITORIAL INTRO (Full-Viewport Above-the-Fold Hero)
    ========================================================================== */
 .intro {
-  padding: clamp(3.75rem, 9vw, 6.5rem) 0 clamp(3.5rem, 7vw, 5rem);
+  min-height: calc(100vh - 112px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0 2.5rem;
 }
 
 .intro-layout {
@@ -765,6 +769,7 @@ a.contact-item-value:hover {
   }
 
   .intro {
+    min-height: auto;
     padding: 3rem 0 2.5rem;
   }
 }
