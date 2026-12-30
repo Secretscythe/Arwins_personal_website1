@@ -27,10 +27,10 @@ window.PORTFOLIO_DATA = {
       { label: "Software", items: "Python, Java, JavaScript, Game Design, AI Lab" },
     ],
     contact: {
-      email: "[PLACEHOLDER: your.email@example.com]",
-      phone: "[PLACEHOLDER: (555) 000-0000 (optional)]",
+      email: "arwin.racha@gmail.com",
+      phone: "(480) 209-9715",
       github: "https://github.com/Secretscythe",
-      linkedin: "[PLACEHOLDER: https://linkedin.com/in/YOUR_PROFILE]",
+      linkedin: "", // Optional: paste your LinkedIn URL here anytime
     },
   },
 

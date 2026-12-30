@@ -55,23 +55,27 @@
 
     const c = profile.contact;
     const contactDetails = document.getElementById("contact-details");
+    const phoneHref = c.phone.replace(/[^\d+]/g, "");
+    const linkedinBlock = c.linkedin
+      ? `<div>
+          <span class="contact-item-label">LinkedIn</span>
+          <a class="contact-item-value" href="${esc(c.linkedin)}" target="_blank" rel="noopener">${esc(c.linkedin)}</a>
+        </div>`
+      : "";
     contactDetails.innerHTML = `
       <div>
         <span class="contact-item-label">Email</span>
-        <span class="contact-item-value">${esc(c.email)}</span>
+        <a class="contact-item-value" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
       </div>
       <div>
         <span class="contact-item-label">Phone</span>
-        <span class="contact-item-value">${esc(c.phone)}</span>
+        <a class="contact-item-value" href="tel:${esc(phoneHref)}">${esc(c.phone)}</a>
       </div>
       <div>
         <span class="contact-item-label">GitHub</span>
         <a class="contact-item-value" href="${esc(c.github)}" target="_blank" rel="noopener">${esc(c.github)}</a>
       </div>
-      <div>
-        <span class="contact-item-label">LinkedIn</span>
-        <span class="contact-item-value">${esc(c.linkedin)}</span>
-      </div>
+      ${linkedinBlock}
     `;
 
     const topicSelect = document.getElementById("topic");

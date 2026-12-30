@@ -34,14 +34,27 @@
     <!-- Main Single-Page View -->
     <main id="main">
       <div id="portfolio-view">
-        <!-- Editorial Intro -->
+        <!-- Asymmetric Editorial Intro -->
         <section class="intro" aria-label="Introduction">
-          <h1 class="intro-statement" id="intro-statement"></h1>
-          <div class="wit-bar">
-            <button class="wit-trigger" type="button" id="wit-trigger">
-              <span class="wit-dot" aria-hidden="true"></span>
-              <span id="wit-text">Currently: hoping my 3D print doesn't turn into spaghetti.</span>
-            </button>
+          <div class="intro-layout">
+            <h1 class="intro-statement" id="intro-statement"></h1>
+            <aside class="intro-aside" aria-label="Quick notes">
+              <div class="aside-block">
+                <span class="aside-label">Currently</span>
+                <button class="wit-trigger" type="button" id="wit-trigger">
+                  <span class="wit-dot" aria-hidden="true"></span>
+                  <span id="wit-text">Hoping my 3D print doesn't turn into spaghetti.</span>
+                </button>
+              </div>
+              <div class="aside-block">
+                <span class="aside-label">Selected index</span>
+                <div class="aside-index">
+                  <a href="#project/arduino-3d">01 / Hardware</a>
+                  <a href="#project/keycap-business">02 / Keycaps</a>
+                  <a href="#project/code-gamedev">03 / Code &amp; Games</a>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -54,17 +67,17 @@
 
         <hr class="hairline" />
 
-        <!-- About Section -->
+        <!-- About Section (Reversed Editorial Offset) -->
         <section class="about-section" id="about" aria-labelledby="about-heading">
-          <div class="section-grid">
-            <div class="section-label">
+          <div class="about-asymmetric">
+            <div class="about-main">
               <span class="mono-kicker">About</span>
               <h2 class="section-title" id="about-heading">Background</h2>
-            </div>
-            <div class="section-body">
               <p class="editorial-copy" id="about-copy"></p>
-              <dl class="skills-list" id="skills-list"></dl>
             </div>
+            <aside class="about-side">
+              <dl class="skills-list" id="skills-list"></dl>
+            </aside>
           </div>
         </section>
 

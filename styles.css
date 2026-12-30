@@ -55,11 +55,18 @@ body {
   z-index: 100;
 }
 
-/* Main centered container */
+/* Full-bleed page frame so name/nav anchor cleanly to the edges */
 .page {
-  max-width: 1060px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.75rem) 4rem;
+}
+
+main,
+.site-footer {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ==========================================================================
@@ -135,36 +142,78 @@ body {
 .nav-contact { color: var(--nav-contact); }
 
 /* ==========================================================================
-   EDITORIAL INTRO
+   ASYMMETRIC EDITORIAL INTRO
    ========================================================================== */
 .intro {
-  padding: clamp(4.5rem, 11vw, 7.5rem) 0 clamp(3.75rem, 8vw, 5.5rem);
+  padding: clamp(3.75rem, 9vw, 6.5rem) 0 clamp(3.5rem, 7vw, 5rem);
+}
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.75fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
 }
 
 .intro-statement {
   margin: 0;
-  max-width: 780px;
+  max-width: 660px;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
   line-height: 1.36;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.wit-bar {
-  margin-top: 1.75rem;
+.intro-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid #E4E4E7;
+  padding-bottom: 0.25rem;
+}
+
+.aside-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #A1A1AA;
+  margin-bottom: 0.45rem;
+}
+
+.aside-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.aside-index a {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.aside-index a:hover {
+  color: var(--accent);
+  transform: translateX(4px);
 }
 
 .wit-trigger {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.55rem;
   background: transparent;
   border: none;
-  padding: 0.25rem 0;
+  padding: 0;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
   color: var(--ink-muted);
   cursor: pointer;
   text-align: left;
@@ -178,6 +227,7 @@ body {
 .wit-dot {
   width: 7px;
   height: 7px;
+  margin-top: 0.38rem;
   border-radius: 50%;
   background: var(--accent);
   flex-shrink: 0;
@@ -190,16 +240,38 @@ body {
 }
 
 /* ==========================================================================
-   PROJECTS LIST (Minimalist 2-column rows, subtle hover preview, Explore CTA)
+   PROJECTS LIST (Staggered / Alternating Editorial Rows — Not a Straight Line)
    ========================================================================== */
 .project-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 460px);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
-  padding: clamp(2.75rem, 5vw, 4rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.5rem) 0;
   border-bottom: 1px solid #ECECEE;
-  transition: padding-left 0.25s ease;
+}
+
+/* Row 2: Flipped & staggered (big image on the left, offset text on the right) */
+.project-row:nth-child(2) {
+  grid-template-columns: minmax(280px, 490px) minmax(0, 1fr);
+}
+
+.project-row:nth-child(2) .project-media-link {
+  order: -1;
+}
+
+.project-row:nth-child(2) .project-info {
+  padding-top: 2.25rem;
+  padding-left: 1rem;
+}
+
+/* Row 3: Indented editorial offset */
+.project-row:nth-child(3) {
+  padding-left: clamp(0px, 6vw, 4.5rem);
+}
+
+.project-row:nth-child(3) .project-media-link {
+  margin-top: 1.25rem;
 }
 
 .project-row:last-child {
@@ -323,6 +395,19 @@ body {
   align-items: start;
 }
 
+/* Asymmetric offset layout for About section */
+.about-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.8fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-left: clamp(0px, 4vw, 2.5rem);
+}
+
+.about-side {
+  padding-top: 3.25rem;
+}
+
 .section-title {
   margin: 0 0 1rem;
   font-family: var(--font-serif);
@@ -333,20 +418,20 @@ body {
 }
 
 .editorial-copy {
-  margin: 0 0 2rem;
+  margin: 0;
   font-size: 1.18rem;
   line-height: 1.65;
   color: var(--ink);
-  max-width: 620px;
+  max-width: 580px;
 }
 
 .skills-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
   margin: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid #ECECEE;
+  padding-left: 1.5rem;
+  border-left: 1px solid #ECECEE;
 }
 
 .skills-list dt {
@@ -644,10 +729,32 @@ a.contact-item-value:hover {
    RESPONSIVE (Mobile & Touch Devices)
    ========================================================================== */
 @media (max-width: 780px) {
+  .intro-layout,
   .project-row,
+  .project-row:nth-child(2),
+  .about-asymmetric,
   .section-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    padding-left: 0;
+  }
+
+  .intro-aside,
+  .skills-list {
+    border-left: none;
+    padding-left: 0;
+    padding-top: 1rem;
+    border-top: 1px solid #ECECEE;
+  }
+
+  .project-row:nth-child(2) .project-media-link {
+    order: 0;
+  }
+
+  .project-row:nth-child(2) .project-info,
+  .about-side {
+    padding-top: 0;
+    padding-left: 0;
   }
 
   /* On touchscreens without hover, keep short description visible */
