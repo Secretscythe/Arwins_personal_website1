@@ -269,6 +269,16 @@
   }
 
   function setupWeightedNav() {
+    const siteNav = document.querySelector(".site-nav");
+    if (siteNav) {
+      const updateNavBubble = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        siteNav.classList.toggle("is-scrolled", y > 36);
+      };
+      window.addEventListener("scroll", updateNavBubble, { passive: true });
+      updateNavBubble();
+    }
+
     const navLinks = document.querySelectorAll('.site-nav a[href^="#"], #brand-link');
     navLinks.forEach((link) => {
       link.addEventListener("click", (e) => {

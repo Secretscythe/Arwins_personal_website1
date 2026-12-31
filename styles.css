@@ -121,22 +121,36 @@ main,
   letter-spacing: -0.01em;
 }
 
-/* Floating upside-down tab bubble anchored to the top-right edge */
+/* Nav starts borderless at top of Home, then pops into upside-down white tab on scroll */
 .site-nav {
   position: fixed;
-  top: 0;
+  top: 2.15rem;
   right: clamp(1.25rem, 3vw, 2.75rem);
   z-index: 100;
   display: flex;
   align-items: center;
   gap: 1.35rem;
+  padding: 0.35rem 0.25rem;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  box-shadow: none;
+  transition:
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.site-nav.is-scrolled {
+  top: 0;
   padding: 0.72rem 1.45rem 0.78rem;
   background-color: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--hairline);
-  border-top: none;
-  border-radius: 0 0 16px 16px;
+  border-color: var(--hairline);
   box-shadow: 0 4px 16px rgba(24, 24, 27, 0.06);
 }
 
