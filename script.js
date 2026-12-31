@@ -324,10 +324,81 @@
     }
   }
 
+  // 7. Animated light-blue wave blob behind suit-cutout.png
+  function setupHeroBlob() {
+    const pathEl = document.getElementById("hero-blob-path");
+    if (!pathEl) return;
+
+    const cx = 180;
+    const cy = 180;
+    const numPoints = 20;
+    const tau = Math.PI * 2;
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function buildBlobPath(t) {
+      const pts = [];
+      for (let i = 0; i < numPoints; i++) {
+        const theta = (i / numPoints) * tau;
+        // Plush 5-lobe cloud silhouette: gentle dip behind head, twin top lobes, wide side lobes, rounded bottom
+        const baseR = 122 + 21 * Math.cos(5 * (theta - Math.PI / 2));
+        // Two gentle traveling sine waves with whole-number ripple counts (seamless loop)
+        const wave1 = 4.5 * Math.sin(3 * theta + t * (tau / 4.8));
+        const wave2 = 3.2 * Math.sin(4 * theta - t * (tau / 6.5));
+        const r = baseR + wave1 + wave2;
+        pts.push({
+          x: cx + r * 1.06 * Math.cos(theta),
+          y: cy + r * 0.96 * Math.sin(theta),
+        });
+      }
+
+      // Join closed loop of 16 points with C1-smooth cubic Bezier curves (Catmull-Rom)
+      let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+      for (let i = 0; i < numPoints; i++) {
+        const p0 = pts[(i - 1 + numPoints) % numPoints];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % numPoints];
+        const p3 = pts[(i + 2) % numPoints];
+
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+        d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+      return d + " Z";
+    }
+
+    // Draw initial frame immediately
+    pathEl.setAttribute("d", buildBlobPath(0));
+    if (reducedMotionQuery.matches) return;
+
+    let rafId = null;
+    const startTime = performance.now();
+
+    function frame(now) {
+      const elapsed = (now - startTime) / 1000;
+      pathEl.setAttribute("d", buildBlobPath(elapsed));
+      rafId = requestAnimationFrame(frame);
+    }
+
+    rafId = requestAnimationFrame(frame);
+
+    reducedMotionQuery.addEventListener("change", (e) => {
+      if (e.matches && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!e.matches && rafId === null) {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+  }
+
   renderProfile();
   renderProjectsList();
   setupContactForm();
   setupEasterEggs();
+  setupHeroBlob();
   window.addEventListener("hashchange", handleRoute);
   handleRoute();
 })();
