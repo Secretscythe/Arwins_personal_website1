@@ -265,7 +265,7 @@
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const currentY = window.scrollY || window.pageYOffset || 0;
-    weightedScrollTo(currentY + rect.top - 24);
+    weightedScrollTo(currentY + rect.top - 56);
   }
 
   function setupWeightedNav() {
