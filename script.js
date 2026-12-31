@@ -208,22 +208,43 @@
       return;
     }
 
-    // Scale duration by distance so long sweeps feel weighty and short hops feel crisp
-    const duration = Math.min(1250, Math.max(680, Math.abs(distance) * 0.55));
+    // Scale duration by distance so long dives feel weighty and short hops stay crisp
+    const duration = Math.min(1300, Math.max(820, Math.abs(distance) * 0.6));
     const startTime = performance.now();
 
-    // Heavy ease-in-out quintic curve: deliberate push-off, rich momentum, cushioned settle
-    function easeInOutQuint(t) {
-      return t < 0.5
-        ? 16 * t * t * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 5) / 2;
+    // Krillion-style weighted lure curve: cubic-bezier(0.76, 0, 0.14, 1)
+    // Heavy slow start -> fast plunge -> abrupt water-drag catch -> slow gentle stop
+    function cubicBezierY(t, p1x, p1y, p2x, p2y) {
+      const cx = 3 * p1x;
+      const bx = 3 * (p2x - p1x) - cx;
+      const ax = 1 - cx - bx;
+      const cy = 3 * p1y;
+      const by = 3 * (p2y - p1y) - cy;
+      const ay = 1 - cy - by;
+
+      function sampleX(u) { return ((ax * u + bx) * u + cx) * u; }
+      function sampleDX(u) { return (3 * ax * u + 2 * bx) * u + cx; }
+      function sampleY(u) { return ((ay * u + by) * u + cy) * u; }
+
+      let u = t;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleDX(u);
+        if (Math.abs(dx) < 1e-6) break;
+        u -= (sampleX(u) - t) / dx;
+      }
+      u = Math.max(0, Math.min(1, u));
+      return sampleY(u);
     }
 
     function step(now) {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
-      const eased = easeInOutQuint(progress);
-      window.scrollTo(0, startY + distance * eased);
+      const eased = cubicBezierY(progress, 0.76, 0, 0.14, 1);
+      const nextY = startY + distance * eased;
+      window.scrollTo(0, nextY);
+      if (document.scrollingElement) {
+        document.scrollingElement.scrollTop = nextY;
+      }
 
       if (progress < 1) {
         scrollRafId = requestAnimationFrame(step);

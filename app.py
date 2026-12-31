@@ -54,7 +54,6 @@ def inline_local_assets(text: str) -> str:
     return pattern.sub(_replace, text)
 
 
-@st.cache_data(show_spinner=False)
 def build_standalone_html() -> str:
     """Inline CSS, JS, and local images into index.html for Streamlit rendering."""
     html_text = (BASE_DIR / "index.html").read_text(encoding="utf-8")
