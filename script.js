@@ -175,7 +175,100 @@
     portfolioView.hidden = false;
   }
 
-  // 4. Hash Router for #project/<id> vs single-page anchors
+  // 4. Weighted physics-eased smooth scroll (heavy momentum + cushioned settle)
+  let scrollRafId = null;
+
+  function cancelWeightedScroll() {
+    if (scrollRafId !== null) {
+      cancelAnimationFrame(scrollRafId);
+      scrollRafId = null;
+    }
+  }
+
+  // Never fight the user if they touch the wheel/trackpad/touchscreen mid-glide
+  window.addEventListener("wheel", cancelWeightedScroll, { passive: true });
+  window.addEventListener("touchstart", cancelWeightedScroll, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", "Home", "End"].includes(e.code)) {
+      cancelWeightedScroll();
+    }
+  });
+
+  function weightedScrollTo(targetY) {
+    cancelWeightedScroll();
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const destY = Math.max(0, Math.min(targetY, maxScroll));
+    const startY = window.scrollY || window.pageYOffset || 0;
+    const distance = destY - startY;
+
+    if (Math.abs(distance) < 2) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, destY);
+      return;
+    }
+
+    // Scale duration by distance so long sweeps feel weighty and short hops feel crisp
+    const duration = Math.min(1250, Math.max(680, Math.abs(distance) * 0.55));
+    const startTime = performance.now();
+
+    // Heavy ease-in-out quintic curve: deliberate push-off, rich momentum, cushioned settle
+    function easeInOutQuint(t) {
+      return t < 0.5
+        ? 16 * t * t * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 5) / 2;
+    }
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutQuint(progress);
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        scrollRafId = requestAnimationFrame(step);
+      } else {
+        scrollRafId = null;
+      }
+    }
+
+    scrollRafId = requestAnimationFrame(step);
+  }
+
+  function scrollToSection(hash) {
+    if (!hash || hash === "#" || hash === "#home") {
+      weightedScrollTo(0);
+      return;
+    }
+    const el = document.querySelector(hash);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const currentY = window.scrollY || window.pageYOffset || 0;
+    weightedScrollTo(currentY + rect.top - 24);
+  }
+
+  function setupWeightedNav() {
+    const navLinks = document.querySelectorAll('.site-nav a[href^="#"], #brand-link');
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const hash = link.getAttribute("href") || "#home";
+        const wasInDetail = !detailView.hidden;
+
+        if (wasInDetail) {
+          closeProjectDetail();
+          if (window.location.hash.startsWith("#project/")) {
+            history.replaceState(null, "", hash);
+          }
+          requestAnimationFrame(() => scrollToSection(hash));
+        } else {
+          scrollToSection(hash);
+        }
+      });
+    });
+  }
+
+  // 5. Hash Router for #project/<id> vs single-page anchors
   function handleRoute() {
     const hash = window.location.hash || "";
     if (hash.startsWith("#project/")) {
@@ -184,10 +277,7 @@
     } else {
       closeProjectDetail();
       if (hash && hash !== "#") {
-        const target = document.querySelector(hash);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
+        requestAnimationFrame(() => scrollToSection(hash));
       }
     }
   }
@@ -396,6 +486,7 @@
 
   renderProfile();
   renderProjectsList();
+  setupWeightedNav();
   setupContactForm();
   setupEasterEggs();
   setupHeroBlob();
